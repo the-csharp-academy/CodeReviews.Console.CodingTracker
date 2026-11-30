@@ -5,5 +5,6 @@ public enum MenuOptions
     Create,
     Read,
     Update,
-    Delete
+    Delete,
+    StartSession
 }

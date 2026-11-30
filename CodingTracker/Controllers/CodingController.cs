@@ -3,7 +3,7 @@ using CodingTracker.Models;
 
 namespace CodingTracker.Controllers;
 
-public class CodingSessionController : BaseController
+public class CodingController : BaseController
 {
     public void Create(CodingSession codingSession)
     {

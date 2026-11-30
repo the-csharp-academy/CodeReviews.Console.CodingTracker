@@ -6,7 +6,7 @@ namespace CodingTracker.Validation;
 
 public static class InputValidation
 {
-    private static readonly CodingSessionController s_codingSessionController = new();
+    private static readonly CodingController SCodingController = new();
     public static ValidationResult ValidateDateInCurrentYear(this DateTime date)
     {
         var now = DateTime.Now;
@@ -20,7 +20,7 @@ public static class InputValidation
     {
         try
         {
-            s_codingSessionController.Read(id);
+            SCodingController.Read(id);
         }
         catch (NotFoundException ex)
         {

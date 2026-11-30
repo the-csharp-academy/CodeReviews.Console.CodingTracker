@@ -1,6 +1,8 @@
+using System.Diagnostics;
 using CodingTracker.Controllers;
 using CodingTracker.Enums;
 using CodingTracker.Models;
+using CodingTracker.Services;
 using CodingTracker.Validation;
 using Spectre.Console;
 
@@ -8,7 +10,7 @@ namespace CodingTracker.UI;
 
 public static class UserInput
 {
-    private static readonly CodingSessionController s_codingSessionController = new();
+    private static readonly CodingController SCodingController = new();
 
     public static void MainMenu()
     {
@@ -35,6 +37,9 @@ public static class UserInput
                 case MenuOptions.Read:
                     Read();
                     break;
+                case MenuOptions.StartSession:
+                    StartSession();
+                    break;
             }
         } while (Continue());
     }
@@ -48,7 +53,14 @@ public static class UserInput
         }
         return true;
     }
-    
+
+    private static void StartSession()
+    {
+        var codingSession = CodingService.LogSession();
+
+        SCodingController.Create(codingSession);
+    }
+
     private static void Create()
     {
         var startDate = AnsiConsole.Prompt(new TextPrompt<DateTime>("Enter the start time of the coding session in format [yellow](yyyy-MM-dd HH:mm)[/]")
@@ -66,7 +78,7 @@ public static class UserInput
             Duration = endDate - startDate
         };
         
-        s_codingSessionController.Create(codingSession);
+        SCodingController.Create(codingSession);
     }
 
     private static void Update()
@@ -90,7 +102,7 @@ public static class UserInput
             Duration = endTime - startTime
         };
         
-        s_codingSessionController.Update(codingSession);
+        SCodingController.Update(codingSession);
     }
 
     private static void Delete()
@@ -99,12 +111,12 @@ public static class UserInput
             .Validate(InputValidation.ValidateId));
         
         if(AnsiConsole.Confirm("Are you sure you want to delete this coding session?")) 
-            s_codingSessionController.Delete(id);
+            SCodingController.Delete(id);
     }
 
     private static void Read()
     {
-        var sessions =  s_codingSessionController.Read();
+        var sessions =  SCodingController.Read();
         
         var table = new Table();
         
