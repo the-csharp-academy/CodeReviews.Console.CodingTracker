@@ -1,4 +1,5 @@
 using CodingTracker.Models;
+using CodingTracker.Services;
 using Dapper;
 using Microsoft.Data.Sqlite;
 
@@ -6,7 +7,7 @@ namespace CodingTracker.Controllers;
 
 public class CodingSessionController
 {
-    private readonly string _connectionString = "Data Source=CodingTracker.db";
+    private readonly string _connectionString = ConfigurationService.ConnectionString;
     
     public void Create(CodingSession codingSession)
     {
