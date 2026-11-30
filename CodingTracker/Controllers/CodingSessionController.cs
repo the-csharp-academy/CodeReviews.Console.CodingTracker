@@ -1,23 +1,16 @@
 using CodingTracker.Models;
-using CodingTracker.Services;
-using Dapper;
-using Microsoft.Data.Sqlite;
 
 namespace CodingTracker.Controllers;
 
-public class CodingSessionController
+public class CodingSessionController : BaseController
 {
-    private readonly string _connectionString = ConfigurationService.ConnectionString;
-    
     public void Create(CodingSession codingSession)
     {
         var insertSql = """
                         INSERT INTO codingSessions (startTime, endTime, duration)
                         VALUES (@StartTime, @EndTime, @Duration);
                         """;
-        using var connection = new SqliteConnection(_connectionString);
-        
-        connection.Execute(insertSql, codingSession);
+        ExecuteCommand(codingSession, insertSql);
     }
 
     public void Update(CodingSession codingSession)
@@ -27,9 +20,7 @@ public class CodingSessionController
                         SET startTime = @StartTime, endTime = @EndTime, duration = @Duration
                         WHERE id = @Id;
                         """;
-        using var connection = new SqliteConnection(_connectionString);
-        
-        connection.Execute(updateSql, codingSession);
+        ExecuteCommand(codingSession, updateSql);
     }
 
     public void Delete(int id)
@@ -38,8 +29,7 @@ public class CodingSessionController
                         DELETE FROM codingSessions
                         WHERE id = @id;
                         """;
-        using var connection = new SqliteConnection(_connectionString);
-        connection.Execute(deleteSql, new { id });
+        ExecuteCommand(new { id }, deleteSql);
     }
 
     public List<CodingSession> Read()
@@ -48,8 +38,6 @@ public class CodingSessionController
                         SELECT * from codingSessions;
                         """;
 
-        using var connection = new SqliteConnection(_connectionString);
-        var result = connection.Query<CodingSession>(selectSql).ToList();
-        return result;
+        return ExecuteQuery<CodingSession>(selectSql).ToList();
     }
 }
