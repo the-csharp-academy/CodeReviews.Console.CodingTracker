@@ -12,8 +12,8 @@ public class CodingSessionController
     public void Create(CodingSession codingSession)
     {
         var insertSql = """
-                        INSERT INTO codingSession (startTime, endTime, duration)
-                        VALUES (@startTime, @endTime, @duration);
+                        INSERT INTO codingSessions (startTime, endTime, duration)
+                        VALUES (@StartTime, @EndTime, @Duration);
                         """;
         using var connection = new SqliteConnection(_connectionString);
         
@@ -23,8 +23,8 @@ public class CodingSessionController
     public void Update(CodingSession codingSession)
     {
         var updateSql = """
-                        UPDATE codingSession
-                        SET startTime = @startTime, endTime = @endTime, duration = @duration;
+                        UPDATE codingSessions
+                        SET startTime = @StartTime, endTime = @EndTime, duration = @Duration;
                         """;
         using var connection = new SqliteConnection(_connectionString);
         
@@ -34,7 +34,7 @@ public class CodingSessionController
     public void Delete(int id)
     {
         var deleteSql = """
-                        DELETE FROM codingSession
+                        DELETE FROM codingSessions
                         WHERE id = @id;
                         """;
         using var connection = new SqliteConnection(_connectionString);
@@ -44,7 +44,7 @@ public class CodingSessionController
     public List<CodingSession> Read()
     {
         var selectSql = """
-                        SELECT * from codingSession;
+                        SELECT * from codingSessions;
                         """;
 
         using var connection = new SqliteConnection(_connectionString);
