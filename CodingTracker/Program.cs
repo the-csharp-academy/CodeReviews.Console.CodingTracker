@@ -1,6 +1,12 @@
 ﻿using CodingTracker.Database;
+using CodingTracker.Handlers;
 using CodingTracker.Services;
-using Microsoft.Extensions.Configuration;
+using CodingTracker.UI;
+using Dapper;
+
+SqlMapper.AddTypeHandler(new StringToTimeSpanHandler());
 
 var database = new DatabaseInitialization(ConfigurationService.ConnectionString);
 database.CreateDatabase();
+
+UserInput.MainMenu();

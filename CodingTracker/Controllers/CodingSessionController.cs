@@ -24,7 +24,8 @@ public class CodingSessionController
     {
         var updateSql = """
                         UPDATE codingSessions
-                        SET startTime = @StartTime, endTime = @EndTime, duration = @Duration;
+                        SET startTime = @StartTime, endTime = @EndTime, duration = @Duration
+                        WHERE id = @Id;
                         """;
         using var connection = new SqliteConnection(_connectionString);
         
@@ -38,7 +39,7 @@ public class CodingSessionController
                         WHERE id = @id;
                         """;
         using var connection = new SqliteConnection(_connectionString);
-        connection.Execute(deleteSql, id);
+        connection.Execute(deleteSql, new { id });
     }
 
     public List<CodingSession> Read()
