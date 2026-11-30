@@ -1,3 +1,4 @@
+using CodingTracker.Exceptions;
 using CodingTracker.Models;
 
 namespace CodingTracker.Controllers;
@@ -39,5 +40,18 @@ public class CodingSessionController : BaseController
                         """;
 
         return ExecuteQuery<CodingSession>(selectSql).ToList();
+    }
+
+    public CodingSession Read(int id)
+    {
+        var selectSql = """
+                        SELECT * from codingSessions
+                        WHERE id = @id;
+                        """;
+        
+        var session = ExecuteQuerySingle<CodingSession>(selectSql, new { id });
+        if (session is null)
+            throw new NotFoundException(nameof(CodingSession), id);
+        return session;
     }
 }

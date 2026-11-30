@@ -21,4 +21,11 @@ public class BaseController
         
         return connection.Query<T>(sql).ToList();
     }
+
+    public T? ExecuteQuerySingle<T>(string sql, object? param = null)
+    {
+        using var connection = new SqliteConnection(_connectionString);
+
+        return connection.Query<T>(sql, param).SingleOrDefault();
+    }
 }

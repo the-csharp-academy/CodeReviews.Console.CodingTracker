@@ -1,6 +1,7 @@
 using CodingTracker.Controllers;
 using CodingTracker.Enums;
 using CodingTracker.Models;
+using CodingTracker.Validation;
 using Spectre.Console;
 
 namespace CodingTracker.UI;
@@ -39,41 +40,65 @@ public static class UserInput
 
     private static bool Continue()
     {
-        return AnsiConsole.Confirm("Continue?");
+        if (!AnsiConsole.Confirm("Continue?"))
+        {
+            Console.WriteLine("See you soon!");
+            return false;
+        }
+        return true;
     }
+    
     private static void Create()
     {
+        var startDate = AnsiConsole.Prompt(new TextPrompt<DateTime>("Enter the start time of the coding session in format [yellow](yyyy-MM-dd HH:mm)[/]")
+            .Validate(InputValidation.ValidateDateInCurrentYear));
+
+        var endDate =
+            AnsiConsole.Prompt(new TextPrompt<DateTime>("Enter the end time of the coding session in format [yellow](yyyy-MM-dd HH:mm)[/]")
+                .Validate(InputValidation.ValidateDateInCurrentYear)
+                .Validate(endDate => endDate.ValidateEndDateGreaterThanStartDate(startDate)));
+
         var codingSession = new CodingSession
         {
-            StartTime = AnsiConsole.Ask<DateTime>(
-                "Enter the start time of the coding session in format [yellow](yyyy-MM-dd HH:mm)[/]"),
-            EndTime = AnsiConsole.Ask<DateTime>(
-                "Enter the end time of the coding session in format [yellow](yyyy-MM-dd HH:mm)[/]")
+            StartTime = startDate,
+            EndTime = endDate,
+            Duration = endDate - startDate
         };
         
-        codingSession.Duration = codingSession.EndTime - codingSession.StartTime;
         s_codingSessionController.Create(codingSession);
     }
 
     private static void Update()
     {
+        var id = AnsiConsole.Prompt(new TextPrompt<int>("Enter the id of the coding session")
+            .Validate(InputValidation.ValidateId));
+        
+        var startTime = AnsiConsole.Prompt(new TextPrompt<DateTime>("Enter the start time of the coding session in format [yellow](yyyy-MM-dd HH:mm)[/]")
+            .Validate(InputValidation.ValidateDateInCurrentYear));
+
+        var endTime =
+            AnsiConsole.Prompt(new TextPrompt<DateTime>("Enter the end time of the coding session in format [yellow](yyyy-MM-dd HH:mm)[/]")
+                .Validate(InputValidation.ValidateDateInCurrentYear)
+                .Validate(endDate => endDate.ValidateEndDateGreaterThanStartDate(startTime)));
+
         var codingSession = new CodingSession
         {
-            Id = AnsiConsole.Ask<int>("Enter the [yellow]id[/] of the coding session"),
-            StartTime = AnsiConsole.Ask<DateTime>(
-                "Enter the start time of the coding session in format [yellow](yyyy-MM-dd HH:mm)[/]"),
-            EndTime = AnsiConsole.Ask<DateTime>(
-                "Enter the end time of the coding session in format [yellow](yyyy-MM-dd HH:mm)[/]")
+            Id = id,
+            StartTime = startTime,
+            EndTime = endTime,
+            Duration = endTime - startTime
         };
-        codingSession.Duration = codingSession.EndTime - codingSession.StartTime;
+        
         s_codingSessionController.Update(codingSession);
     }
 
     private static void Delete()
     {
-        var id = AnsiConsole.Ask<int>("Enter the [yellow]id[/] of the coding session");
+        var id = AnsiConsole.Prompt(new TextPrompt<int>("Enter the id of the coding session")
+            .Validate(InputValidation.ValidateId));
         
-        s_codingSessionController.Delete(id);
+        if(AnsiConsole.Confirm("Are you sure you want to delete this coding session?")) 
+            s_codingSessionController.Delete(id);
     }
 
     private static void Read()
