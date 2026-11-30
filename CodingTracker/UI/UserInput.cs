@@ -20,6 +20,7 @@ public static class UserInput
                 new SelectionPrompt<MenuOptions>()
                     .Title("What would you like to do?")
                     .AddChoices(Enum.GetValues<MenuOptions>()));
+            
             switch (userChoice)
             {
                 case MenuOptions.Create:
