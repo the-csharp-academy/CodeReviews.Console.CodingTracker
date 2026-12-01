@@ -18,7 +18,7 @@ public static class CodingService
                 while (true)
                 {
                     ctx.Status(
-                        $"Elapsed: [yellow]{sw.Elapsed:hh\\:mm\\:ss}[/] [grey](Press Enter or Space to stop)[/]");
+                        $@"Elapsed: [yellow]{sw.Elapsed:hh\:mm\:ss}[/] [grey](Press Enter or Space to stop)[/]");
 
                     if (Console.KeyAvailable)
                     {

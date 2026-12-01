@@ -32,6 +32,16 @@ public static class InputValidation
 
     public static ValidationResult ValidateEndDateGreaterThanStartDate(this DateTime date, DateTime startDate)
     {
-        return date > startDate ? ValidationResult.Success() : ValidationResult.Error("[red]End date must be greater than start date![red]");
+        return date > startDate ? ValidationResult.Success() : ValidationResult.Error("[red]End date must be greater than start date![/]");
+    }
+
+    public static ValidationResult ValidateDaysQuery(this int days)
+    {
+        return days is < 7 and > 0 ? ValidationResult.Success() : ValidationResult.Error("[red]Days amount must be between 0 and 7![/]");
+    }
+    
+    public static ValidationResult ValidateWeeksQuery(this int weeks)
+    {
+        return weeks is < 52 and > 0 ? ValidationResult.Success() : ValidationResult.Error("[red]Weeks amount must be between 0 and 52![/]");
     }
 }

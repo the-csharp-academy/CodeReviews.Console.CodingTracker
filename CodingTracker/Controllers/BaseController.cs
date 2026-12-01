@@ -8,21 +8,21 @@ public class BaseController
 {
     private readonly string _connectionString = ConfigurationService.ConnectionString;
 
-    public void ExecuteCommand<T>(T entity, string sql)
+    protected void ExecuteCommand<T>(T entity, string sql)
     {
         using var connection = new SqliteConnection(_connectionString);
         
         connection.Execute(sql, entity);
     }
 
-    public List<T> ExecuteQuery<T>(string sql)
+    protected List<T> ExecuteQuery<T>(string sql, object? parameters = null)
     {
         using var connection = new SqliteConnection(_connectionString);
         
-        return connection.Query<T>(sql).ToList();
+        return connection.Query<T>(sql, parameters).ToList();
     }
 
-    public T? ExecuteQuerySingle<T>(string sql, object? param = null)
+    protected T? ExecuteQuerySingle<T>(string sql, object? param = null)
     {
         using var connection = new SqliteConnection(_connectionString);
 

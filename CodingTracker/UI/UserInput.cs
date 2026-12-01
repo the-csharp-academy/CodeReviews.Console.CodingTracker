@@ -1,4 +1,4 @@
-using System.Diagnostics;
+using CodingTracker.Constants;
 using CodingTracker.Controllers;
 using CodingTracker.Enums;
 using CodingTracker.Models;
@@ -46,12 +46,10 @@ public static class UserInput
 
     private static bool Continue()
     {
-        if (!AnsiConsole.Confirm("Continue?"))
-        {
-            Console.WriteLine("See you soon!");
-            return false;
-        }
-        return true;
+        if (AnsiConsole.Confirm("Continue?")) return true;
+        
+        Console.WriteLine("See you soon!");
+        return false;
     }
 
     private static void StartSession()
@@ -116,8 +114,37 @@ public static class UserInput
 
     private static void Read()
     {
-        var sessions =  SCodingController.Read();
+        Console.Clear();
         
+        var filter = AnsiConsole.Prompt(
+            new SelectionPrompt<Filter>()
+                .Title("Choose filter to apply on read data")
+                .AddChoices(Enum.GetValues<Filter>()));
+
+        List<CodingSession> sessions;
+        switch (filter)
+        {
+            case Filter.ByDays:
+                var days = AnsiConsole.Prompt(new TextPrompt<int>("Enter the amount of days to fetch")
+                    .Validate(InputValidation.ValidateDaysQuery));
+                sessions = SCodingController.Read(FilterConstants.LastNDays, new { n = days});
+                break;
+            case Filter.ByWeeks:
+                var weeks = AnsiConsole.Prompt(new TextPrompt<int>("Enter the amount of weeks to fetch")
+                    .Validate(InputValidation.ValidateWeeksQuery));
+                sessions = SCodingController.Read(FilterConstants.LastNWeeks, new { n = weeks});
+                break;
+            case Filter.NoFilter:
+            default:
+                sessions = SCodingController.Read();
+                break;
+        }
+        
+        ShowTable(sessions);
+    }
+
+    private static void ShowTable(List<CodingSession> sessions)
+    {
         var table = new Table();
         
         table.AddColumn("Id");

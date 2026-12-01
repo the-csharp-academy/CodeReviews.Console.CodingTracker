@@ -33,13 +33,15 @@ public class CodingController : BaseController
         ExecuteCommand(new { id }, deleteSql);
     }
 
-    public List<CodingSession> Read()
+    public List<CodingSession> Read(string? filter = null, object? parameters = null)
     {
         var selectSql = """
-                        SELECT * from codingSessions;
+                        SELECT * from codingSessions
                         """;
+        if (filter != null)
+            selectSql += $"\n{filter}";
 
-        return ExecuteQuery<CodingSession>(selectSql).ToList();
+        return ExecuteQuery<CodingSession>(selectSql, parameters).ToList();
     }
 
     public CodingSession Read(int id)

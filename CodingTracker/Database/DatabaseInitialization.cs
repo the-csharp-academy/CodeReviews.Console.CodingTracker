@@ -2,18 +2,11 @@ using Microsoft.Data.Sqlite;
 
 namespace CodingTracker.Database;
 
-public class DatabaseInitialization
+public class DatabaseInitialization(string connectionString)
 {
-    private readonly string _connectionString;
-
-    public DatabaseInitialization(string connectionString)
-    {
-        _connectionString = connectionString;
-    }
-
     public void CreateDatabase()
     {
-        using var connection = new SqliteConnection(_connectionString);
+        using var connection = new SqliteConnection(connectionString);
         connection.Open();
 
         var createCodingSessionsTableSql = """
