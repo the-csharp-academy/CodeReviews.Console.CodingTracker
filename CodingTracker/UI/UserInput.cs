@@ -61,22 +61,15 @@ public static class UserInput
 
     private static void Create()
     {
-        var startDate = AnsiConsole.Prompt(new TextPrompt<DateTime>("Enter the start time of the coding session in format [yellow](yyyy-MM-dd HH:mm)[/]")
+        var startTime = AnsiConsole.Prompt(new TextPrompt<DateTime>("Enter the start time of the coding session in format [yellow](yyyy-MM-dd HH:mm)[/]")
             .Validate(InputValidation.ValidateDateInCurrentYear));
 
-        var endDate =
+        var endTime =
             AnsiConsole.Prompt(new TextPrompt<DateTime>("Enter the end time of the coding session in format [yellow](yyyy-MM-dd HH:mm)[/]")
                 .Validate(InputValidation.ValidateDateInCurrentYear)
-                .Validate(endDate => endDate.ValidateEndDateGreaterThanStartDate(startDate)));
-
-        var codingSession = new CodingSession
-        {
-            StartTime = startDate,
-            EndTime = endDate,
-            Duration = endDate - startDate
-        };
+                .Validate(endDate => endDate.ValidateEndDateGreaterThanStartDate(startTime)));
         
-        SCodingController.Create(codingSession);
+        SCodingController.Create(CreateSession(startTime, endTime));
     }
 
     private static void Update()
@@ -91,16 +84,8 @@ public static class UserInput
             AnsiConsole.Prompt(new TextPrompt<DateTime>("Enter the end time of the coding session in format [yellow](yyyy-MM-dd HH:mm)[/]")
                 .Validate(InputValidation.ValidateDateInCurrentYear)
                 .Validate(endDate => endDate.ValidateEndDateGreaterThanStartDate(startTime)));
-
-        var codingSession = new CodingSession
-        {
-            Id = id,
-            StartTime = startTime,
-            EndTime = endTime,
-            Duration = endTime - startTime
-        };
         
-        SCodingController.Update(codingSession);
+        SCodingController.Update(CreateSession(startTime, endTime, id));
     }
 
     private static void Delete()
@@ -155,5 +140,20 @@ public static class UserInput
         foreach (var session in sessions)
             table.AddRow(session.Id.ToString(), session.StartTime.ToString("MM/dd/yyyy HH:mm"), session.EndTime.ToString("MM/dd/yyyy HH:mm"), session.Duration.ToString());
         AnsiConsole.Write(table);
+    }
+
+    private static CodingSession CreateSession(DateTime startTime, DateTime endTime, int id = 0)
+    {
+        var session = new CodingSession
+        {
+            StartTime = startTime,
+            EndTime = endTime,
+            Duration = endTime - startTime
+        };
+
+        if (id is not 0)
+            session.Id = id;
+        
+        return session;
     }
 }

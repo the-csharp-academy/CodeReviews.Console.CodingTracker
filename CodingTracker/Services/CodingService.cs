@@ -35,13 +35,16 @@ public static class CodingService
 
         sw.Stop();
 
-        var endTime = startTime + sw.Elapsed;
-
+        return CreateSession(startTime, sw.Elapsed);
+    }
+    
+    private static CodingSession CreateSession(DateTime startTime, TimeSpan duration)
+    {
         return new CodingSession
         {
             StartTime = startTime,
-            EndTime = endTime,
-            Duration = sw.Elapsed
+            EndTime = startTime + duration,
+            Duration = duration
         };
     }
 }
