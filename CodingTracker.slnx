@@ -1,0 +1,4 @@
+<Solution>
+  <Project Path="CodingTracker.csproj" />
+  <Project Path="CodingTracker.UnitTests/CodingTracker.UnitTests.csproj" />
+</Solution>
