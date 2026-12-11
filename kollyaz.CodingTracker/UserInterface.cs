@@ -1,4 +1,4 @@
-using static kollyaz.CodingTracker.Enums;
+using kollyaz.CodingTracker.Enums;
 using kollyaz.CodingTracker.Controllers;
 using Spectre.Console;
 
@@ -29,7 +29,6 @@ internal class UserInterface
                 MainMenu.Exit => "Exit",
                 _ => m.ToString()
             }).AddChoices(Enum.GetValues<MainMenu>()));
-
 
             switch (choice)
             {

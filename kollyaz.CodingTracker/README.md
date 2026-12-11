@@ -75,8 +75,7 @@ dotnet test .\CodingTracker.Tests\CodingTracker.Tests.csproj
 ```
 
 The tests cover repository behavior, session filtering, and date/time helper
-behavior. A fake repository is available so workflows can be exercised without
-depending on a real database.
+behavior.
 
 ## Development reflection
 

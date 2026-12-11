@@ -20,7 +20,7 @@ internal class CodingRepository : ICodingRepository
     {
         using var connection = _databaseController.GetConnection();
 
-        const string sql = "SELECT * FROM CodingSessions;";
+        string sql = "SELECT * FROM CodingSessions;";
 
         return connection.Query(sql)
             .Select(row => new CodingSession(
@@ -36,16 +36,17 @@ internal class CodingRepository : ICodingRepository
     {
         using var connection = _databaseController.GetConnection();
 
-        const string sql = """
+        string sql = """
                                INSERT INTO CodingSessions (StartTime, EndTime)
                                VALUES (@StartTime, @EndTime);
+                               SELECT last_insert_rowid();
                            """;
 
-        connection.Execute(sql, new
+        session.Id = Convert.ToInt32(connection.ExecuteScalar<long>(sql, new
         {
             StartTime = DateTimeHelper.FormatForDatabase(session.StartTime),
             EndTime = DateTimeHelper.FormatForDatabase(session.EndTime)
-        });
+        }), CultureInfo.InvariantCulture);
     }
 
     public IReadOnlyList<CodingSession> GetSessions(
@@ -65,9 +66,14 @@ internal class CodingRepository : ICodingRepository
 
     public void UpdateSession(CodingSession session)
     {
+        if (session.EndTime <= session.StartTime)
+        {
+            throw new ArgumentException("End time must be after start time.");
+        }
+
         using var connection = _databaseController.GetConnection();
 
-        const string sql = """
+        string sql = """
                                UPDATE CodingSessions
                                SET StartTime = @StartTime,
                                    EndTime = @EndTime
@@ -93,7 +99,7 @@ internal class CodingRepository : ICodingRepository
     {
         using var connection = _databaseController.GetConnection();
 
-        const string sql = """
+        string sql = """
                                DELETE FROM CodingSessions
                                WHERE Id = @Id
                            """;
@@ -107,8 +113,6 @@ internal class CodingRepository : ICodingRepository
         {
             throw new InvalidOperationException($"No coding session found with ID {id}.");
         }
-
-
     }
 
 }

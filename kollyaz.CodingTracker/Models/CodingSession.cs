@@ -1,32 +1,17 @@
 namespace kollyaz.CodingTracker.Models;
 
-class CodingSession
+internal class CodingSession
 {
-    public int Id { get; internal set; }
-    public DateTime StartTime { get; private set; }
-    public DateTime EndTime { get; private set; }
+    public int Id { get; set; }
+    public DateTime StartTime { get; set; }
+    public DateTime EndTime { get; set; }
     public TimeSpan Duration => EndTime - StartTime;
-
-    public CodingSession()
-    {
-    }
 
     public CodingSession(DateTime startTime, DateTime endTime)
     {
         if (endTime <= startTime)
         {
             throw new ArgumentException("End time must be after start time");
-        }
-
-        StartTime = startTime;
-        EndTime = endTime;
-    }
-
-    public void Update(DateTime startTime, DateTime endTime)
-    {
-        if (endTime <= startTime)
-        {
-            throw new ArgumentException("End time must be after start time.");
         }
 
         StartTime = startTime;

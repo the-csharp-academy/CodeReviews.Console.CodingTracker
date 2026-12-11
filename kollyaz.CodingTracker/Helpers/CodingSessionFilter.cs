@@ -4,14 +4,12 @@ namespace kollyaz.CodingTracker.Helpers;
 
 internal static class CodingSessionFilter
 {
-
   public static List<CodingSession> Apply(
     IEnumerable<CodingSession> sessions,
     DateTime? startDate,
     DateTime? endDate,
     bool descending)
   {
-
     List<CodingSession> filteredSessions = [.. sessions];
 
     if (startDate.HasValue)
@@ -33,6 +31,4 @@ internal static class CodingSessionFilter
 
     return filteredSessions;
   }
-
-
 }

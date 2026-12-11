@@ -3,7 +3,6 @@ using Dapper;
 
 namespace kollyaz.CodingTracker.Controllers;
 
-
 internal class DatabaseController
 {
     private readonly string _connectionString;
@@ -20,12 +19,12 @@ internal class DatabaseController
         connection.Open();
 
         const string createTable = """
-                                   CREATE TABLE IF NOT EXISTS CodingSessions(
-                                   Id INTEGER PRIMARY KEY AUTOINCREMENT,
-                                   StartTime TEXT NOT NULL,
-                                   EndTime TEXT NOT NULL
-                               );
-                               """;
+                                       CREATE TABLE IF NOT EXISTS CodingSessions(
+                                       Id INTEGER PRIMARY KEY AUTOINCREMENT,
+                                       StartTime TEXT NOT NULL,
+                                       EndTime TEXT NOT NULL
+                                   );
+                                   """;
 
         connection.Execute(createTable);
     }

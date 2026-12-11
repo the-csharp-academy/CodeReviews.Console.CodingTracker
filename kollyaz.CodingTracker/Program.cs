@@ -5,8 +5,6 @@ using kollyaz.CodingTracker.Repositories;
 using kollyaz.CodingTracker.Interfaces;
 using kollyaz.CodingTracker.Controllers;
 
-
-
 IConfiguration config = new ConfigurationBuilder()
     .AddJsonFile("appsettings.json")
     .Build();

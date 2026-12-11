@@ -3,7 +3,7 @@ using kollyaz.CodingTracker.Models;
 using kollyaz.CodingTracker.Helpers;
 using kollyaz.CodingTracker.Interfaces;
 using kollyaz.CodingTracker.Services;
-using static kollyaz.CodingTracker.Enums;
+using kollyaz.CodingTracker.Enums;
 
 namespace kollyaz.CodingTracker.Controllers;
 
@@ -18,7 +18,6 @@ internal class CodingController
 
   public void AddCodingSession()
   {
-
     AnsiConsole.MarkupLine("[green]Adding a coding session...[/]");
 
     DateTime startTime = DateTimeHelper.GetDateTime("Enter start time");
@@ -33,7 +32,6 @@ internal class CodingController
 
     AnsiConsole.MarkupLine($"Duration: [yellow] {(int)session.Duration.TotalHours} hours and {session.Duration.Minutes} minutes[/]\n");
   }
-
 
   public void ViewCodingSession()
   {
@@ -83,11 +81,12 @@ internal class CodingController
     );
 
     AnsiConsole.WriteLine($"[Start: {startDate}] - [End: {endDate}]");
+
     var sessions = _codingRepository.GetSessions(
-    startDate,
-    endDate,
-    descending: sortOrder == SessionSort.NewestFirst
-);
+      startDate,
+      endDate,
+      descending: sortOrder == SessionSort.NewestFirst
+    );
 
     if (!sessions.Any())
     {
@@ -95,14 +94,12 @@ internal class CodingController
       return;
     }
 
-
     var table = new Table();
 
     table.AddColumn("ID");
     table.AddColumn("Start Time");
     table.AddColumn("End Time");
     table.AddColumn("Duration");
-
 
     foreach (var session in sessions)
     {
@@ -119,7 +116,6 @@ internal class CodingController
   public void UpdateCodingSession()
   {
     var sessions = _codingRepository.GetAllSessions();
-
 
     if (!sessions.Any())
     {
@@ -138,13 +134,13 @@ internal class CodingController
 
     DateTime newEndTime = DateTimeHelper.GetEndTimeAfter(newStartTime, "Enter new end time");
 
-    sessionToUpdate.Update(newStartTime, newEndTime);
+    sessionToUpdate.StartTime = newStartTime;
+    sessionToUpdate.EndTime = newEndTime;
 
     _codingRepository.UpdateSession(sessionToUpdate);
 
     AnsiConsole.MarkupLine("[green]Coding session updated successfully![/]");
   }
-
 
   public void DeleteCodingSession()
   {
@@ -174,7 +170,6 @@ internal class CodingController
       AnsiConsole.MarkupLine("[yellow]Deletion cancelled![/]");
     }
   }
-
   public void TrackCodingSession()
   {
     var codingStopwatch = new CodingStopwatch();
@@ -200,7 +195,6 @@ internal class CodingController
 
         Console.ReadKey(true);
         codingStopwatch.Stop();
-
 
         ctx.UpdateTarget(
           new Markup($"[yellow]{codingStopwatch.FormattedElapsed}[/]")
